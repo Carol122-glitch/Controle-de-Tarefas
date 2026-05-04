@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu To-Do List - SENAI</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; }
+        .container { border: 1px solid #ccc; padding: 20px; border-radius: 8px; }
+        h2 { text-align: center; }
+        .input-group { display: flex; gap: 10px; }
+        input { flex-grow: 1; padding: 5px; }
+        button { cursor: pointer; background-color: #28a745; color: white; border: none; padding: 5px 10px; }
+        ul { list-style: none; padding: 0; }
+        li { background: #f4f4f4; margin: 5px 0; padding: 10px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Lista de Tarefas</h2>
+    
+    <div class="input-group">
+        <input type="text" id="novaTarefa" placeholder="Digite uma tarefa...">
+        <button onclick="adicionarTarefa()">Add</button>
+    </div>
+
+    <ul id="lista">
+        </ul>
+</div>
+
+<script>
+    function adicionarTarefa() {
+        let input = document.getElementById("novaTarefa");
+        let texto = input.value;
+        
+        if (texto === "") return;
+
+        let li = document.createElement("li");
+        li.innerHTML = texto + ' <button onclick="this.parentElement.remove()" style="background:red">X</button>';
+        
+        document.getElementById("lista").appendChild(li);
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
